@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>^-^ Sang Truong</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Futuristic Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .personal-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .personal-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .personal-card:hover .zoom-img {
+            transform: scale(1.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Abstract Background Elements */
+        .bg-grid {
+            background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 relative min-h-screen">
+
+    <!-- Abstract Futuristic Background -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <!-- Technical Grid -->
+        <div class="absolute inset-0 bg-grid opacity-[0.4]"></div>
+        
+        <!-- Animated Orbs -->
+        <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-200 rounded-full mix-blend-multiply filter blur-[80px] opacity-40 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-5%] w-[400px] h-[400px] bg-indigo-200 rounded-full mix-blend-multiply filter blur-[80px] opacity-40 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-10%] left-[20%] w-[600px] h-[600px] bg-pink-100 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-blob animation-delay-4000"></div>
+        
+        <!-- Bottom Vignette -->
+        <div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Simple Nav -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/20">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex justify-between items-center">
+            <a href="#" class="font-bold text-lg tracking-tight">^-^ <span class="text-indigo-600">Sang Truong</span></a>
+            <div class="flex items-center space-x-6">
+                <a href="#sharing" class="text-sm font-medium hover:text-indigo-600 transition-colors">Sharing</a>
+                <!-- <a href="#about" class="text-sm font-medium hover:text-indigo-600 transition-colors">About</a> -->
+                <!-- <div class="h-4 w-px bg-slate-200"></div> -->
+                <!-- <div class="flex space-x-3">
+                    <i data-lucide="github" class="w-4 h-4 cursor-pointer text-slate-400 hover:text-slate-900"></i>
+                    <i data-lucide="twitter" class="w-4 h-4 cursor-pointer text-slate-400 hover:text-slate-900"></i>
+                </div> -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Welcome Hero -->
+    <header class="pt-32 pb-20 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="relative inline-block mb-8">
+                <div class="absolute inset-0 bg-indigo-500 rounded-full blur-2xl opacity-20 animate-pulse"></div>
+                <img src="https://placehold.co/120x120/6366f1/ffffff?text=ST" alt="Profile" class="relative w-24 h-24 rounded-full border-4 border-white shadow-xl mx-auto object-cover">
+                <div class="absolute bottom-0 right-0 bg-green-500 w-5 h-5 rounded-full border-2 border-white"></div>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+                <!-- Hi, I'm Sang Truong.<br> -->
+                <span class="gradient-text">Welcome to my space.</span>
+            </h1>
+            <!-- <p class="text-lg text-slate-500 leading-relaxed max-w-xl mx-auto font-medium">
+                I'm a designer and developer exploring the intersection of technology, creative writing, and slow living. 
+            </p> -->
+            
+            <!-- Quick Links -->
+            <!-- <div class="mt-10 flex flex-wrap justify-center gap-3">
+                <button class="px-6 py-2.5 bg-slate-900 text-white rounded-full text-sm font-bold shadow-lg shadow-slate-200 hover:bg-slate-800 transition-all">
+                    Say Hello
+                </button>
+                <button class="px-6 py-2.5 bg-white/60 backdrop-blur-md border border-slate-200 rounded-full text-sm font-bold hover:bg-white transition-all">
+                    Read Journal
+                </button>
+            </div> -->
+        </div>
+    </header>
+
+    <!-- Featured Sharing Section -->
+    <main id="sharing" class="max-w-5xl mx-auto px-6 pb-24">
+        
+        <!-- Search & Filter Row -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+            <h2 class="text-2xl font-bold flex items-center gap-2">
+                Recent Sharing
+                <!-- <span class="text-sm font-normal text-slate-400 bg-white/50 border border-white/20 backdrop-blur-sm px-2 py-0.5 rounded">6 items</span> -->
+            </h2>
+            
+            <div class="relative max-w-sm w-full">
+                <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4"></i>
+                <input 
+                    type="text" 
+                    id="search-input"
+                    placeholder="Search info..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white/50 backdrop-blur-md border border-white/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all text-sm"
+                >
+            </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-2 mb-10" id="filter-container">
+            <button data-cat="all" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition-all">All</button>
+            <button data-cat="event" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-white/50 border border-slate-200 text-slate-500 hover:border-indigo-500 transition-all">Events</button>
+            <!-- <button data-cat="project" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-white/50 border border-slate-200 text-slate-500 hover:border-indigo-500 transition-all">Projects</button> -->
+            <!-- <button data-cat="note" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-white/50 border border-slate-200 text-slate-500 hover:border-indigo-500 transition-all">Quick Notes</button> -->
+        </div>
+
+        <!-- Personal Grid -->
+        <div id="sharing-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Items injected by JS -->
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="bg-white/30 backdrop-blur-md border-t border-white/20 py-16">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col items-center">
+            <!-- <div class="flex space-x-6 mb-8">
+                <i data-lucide="mail" class="w-5 h-5 text-slate-400 hover:text-indigo-600 cursor-pointer"></i>
+                <i data-lucide="linkedin" class="w-5 h-5 text-slate-400 hover:text-indigo-600 cursor-pointer"></i>
+                <i data-lucide="instagram" class="w-5 h-5 text-slate-400 hover:text-indigo-600 cursor-pointer"></i>
+            </div> -->
+            <p class="text-slate-400 text-sm">© 2026 Sang Truong. Designed for the curious.</p>
+        </div>
+    </footer>
+
+    <script>
+        const ITEMS = [
+            { id: 1, type: 'event', title: "First Moon Festival 2026", excerpt: "Many people are now interested in knowing how to properly celebrate the full moon of the first lunar month in 2026.", date: "March 4, 2026", image: "https://media.istockphoto.com/id/2187792323/photo/dragon-and-lion-dance-show-in-chinese-new-year-festival-lion-dance-in-vietnam.webp?a=1&b=1&s=612x612&w=0&k=20&c=Yh3BxrKTKIlykHK2m0-k4iY-pBOdlRuS0-1TmB1-RAI=", link: "/first-full-moon-festival#home" },
+            // { id: 1, type: 'event', title: "The Art of Slow Digital Life", excerpt: "Finding balance in an era of constant notifications and infinite scrolling.", date: "March 1, 2024", image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80&w=800" },
+            // { id: 2, type: 'project', title: "Minimalist Todo App", excerpt: "A focused task manager built with simplicity at its core using modern web tools.", date: "Feb 20, 2024", image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80&w=800" },
+            // { id: 3, type: 'note', title: "Morning Coffee Routine", excerpt: "Why manual brewing changed the way I approach my work morning.", date: "Feb 15, 2024", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" },
+            // { id: 4, type: 'event', title: "Designing with Empathy", excerpt: "Moving beyond pixel perfection to focus on how users actually feel.", date: "Jan 30, 2024", image: "https://images.unsplash.com/photo-1586717791821-3f44a563eb4c?auto=format&fit=crop&q=80&w=800" },
+            // { id: 5, type: 'project', title: "Personal Bookshelf", excerpt: "Tracking every book I've read and my key takeaways from each.", date: "Jan 12, 2024", image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&q=80&w=800" },
+            // { id: 6, type: 'note', title: "Learning in Public", excerpt: "My commitment to sharing mistakes as much as successes this year.", date: "Jan 5, 2024", image: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&q=80&w=800" }
+        ];
+
+        let currentCat = 'all';
+        let currentSearch = '';
+
+        function render() {
+            const grid = document.getElementById('sharing-grid');
+            const filtered = ITEMS.filter(item => {
+                const matchCat = currentCat === 'all' || item.type === currentCat;
+                const matchSearch = item.title.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                   item.excerpt.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400">Nothing found here...</div>`;
+            } else {
+                grid.innerHTML = filtered.map(item => `
+                    <div class="personal-card p-4 rounded-3xl group cursor-pointer">
+                        <a href="./first-full-moon-festival/index.html">
+                            <div class="relative h-64 mb-6 overflow-hidden rounded-2xl bg-slate-100/50">
+                                <img src="${item.image}" alt="${item.title}" class="zoom-img w-full h-full object-cover transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-white/90 backdrop-blur-md border border-white/20 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-sm">${item.type}</span>
+                                </div>
+                            </div>
+                            <div class="px-2 space-y-2">
+                                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">${item.date}</p>
+                                <h3 class="text-xl font-bold group-hover:text-indigo-600 transition-colors">${item.title}</h3>
+                                <p class="text-slate-500 text-sm leading-relaxed line-clamp-2">${item.excerpt}</p>
+                            </div>
+                        </a>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Search listener
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            render();
+        });
+
+        // Filter listener
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white');
+                    b.classList.add('bg-white/50', 'text-slate-500', 'border-slate-200');
+                });
+                btn.classList.add('bg-slate-900', 'text-white');
+                btn.classList.remove('bg-white/50', 'text-slate-500', 'border-slate-200');
+                
+                currentCat = btn.dataset.cat;
+                render();
+            });
+        });
+
+        // Initial render
+        lucide.createIcons();
+        render();
+    </script>
+</body>
+</html>

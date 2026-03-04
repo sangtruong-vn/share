@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lễ Hội Tết Chợ Lớn 2026 - Tương Tác Trực Quan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #fdf8f5; color: #333; }
+        h1, h2, h3, .serif-font { font-family: 'Noto Serif Display', serif; }
+        .bg-festive { background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%); }
+        .text-gold { color: #facc15; }
+        .border-gold { border-color: #facc15; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; max-height: 400px; }
+        }
+        
+        .event-card { transition: all 0.3s ease; }
+        .event-card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .timeline-btn.active { background-color: #991b1b; color: white; border-color: #991b1b; }
+        .filter-btn.active { background-color: #facc15; color: #7f1d1d; font-weight: bold; }
+    </style>
+</head>
+<body id="home" class="antialiased">
+
+    <!-- Chosen Palette: Warm Neutrals with Festive Accents (Deep Red #991b1b, Gold #facc15, Cream #fdf8f5) -->
+    
+    <!-- Application Structure Plan: The SPA uses a dashboard-like structure optimized for event exploration. 
+         1. Hero Section: Sets the cultural tone and highlights the current day's significance.
+         2. Interactive Schedule (Core): A two-panel layout (Timeline navigation + Event details view) allows users to explore chronologically. Filters added for task-oriented users (e.g., finding only food events).
+         3. Statistical Overview: Uses a chart to visualize the festival's scale, showing the dominance of Opera and Food over the 12 days.
+         4. Location Guide: Contextualizes where events happen. 
+         This structure transforms a static list into an exploratory cultural guide. -->
+
+    <!-- Visualization & Content Choices: 
+         - Interactive Timeline (Goal: Change/Explore): HTML/Tailwind + JS. Better UX than a timeline chart for dense daily schedules.
+         - Event Cards (Goal: Inform): HTML/Tailwind. Clear hierarchy (Time -> Type -> Details).
+         - Doughnut Chart (Goal: Organize/Compare): Chart.js. Shows the proportion of activity types (Opera vs Food vs Rituals) to quickly communicate the festival's focus. 
+         - Location Cards (Goal: Relationships): Simple grid to connect physical spaces to the events.
+         - CONFIRMING: NO SVG/Mermaid used. Heavily reliant on Canvas (Chart.js), Unicode emojis, and styled HTML elements. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-festive text-white pt-12 pb-16 px-4 relative overflow-hidden border-b-8 border-gold">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#facc15 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <div class="text-gold text-4xl mb-4">🏮 🏮 🏮</div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 uppercase tracking-wider text-gold drop-shadow-lg">Tết Chợ Lớn 2026</h1>
+            <h2 class="text-2xl md:text-3xl mb-6 font-light">堤岸春節活動 - Chuỗi Sự Kiện Văn Hóa Mùa Xuân</h2>
+            <p class="max-w-2xl mx-auto text-red-100 text-lg">
+                Khám phá chuỗi hoạt động văn hóa nghệ thuật đặc sắc kéo dài từ ngày 16 đến 27 tháng Giêng năm Bính Ngọ (04/03 - 15/03/2026). Trải nghiệm Triều kịch truyền thống, lễ hội ẩm thực phong phú và các nghi thức tín ngưỡng độc đáo của cộng đồng người Hoa tại khu vực Chợ Lớn.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 -mt-10 relative z-20">
+        
+        <div class="bg-white rounded-xl shadow-xl p-4 md:p-8 mb-12 border border-gray-100">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-red-900 mb-2 border-l-4 border-gold pl-3">Lịch Trình Hoạt Động Cụ Thể</h3>
+                <p class="text-gray-600">Chọn một ngày hoặc lọc theo loại hình để xem chi tiết các hoạt động diễn ra. Lễ hội bắt đầu từ 04/03 đến 15/03 dương lịch.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6" id="categoryFilters">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full border border-gray-300 text-sm md:text-base transition-colors">🌟 Tất cả</button>
+                <button data-filter="kịch" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm md:text-base transition-colors">🎭 Triều Kịch</button>
+                <button data-filter="ẩm thực" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm md:text-base transition-colors">🍜 Ẩm Thực</button>
+                <button data-filter="lễ nghi" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm md:text-base transition-colors">⛩️ Lễ Nghi</button>
+                <button data-filter="múa lân" class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm md:text-base transition-colors">🐉 Múa Lân</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-3">
+                    <div class="sticky top-4">
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3">Chọn Ngày (Tháng Giêng)</h4>
+                        <div id="timelineContainer" class="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible hide-scrollbar pb-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-9">
+                    <div id="dateHeader" class="bg-red-50 rounded-lg p-4 mb-6 border border-red-100 flex justify-between items-center">
+                        <div>
+                            <h3 id="displayDateTitle" class="text-2xl font-bold text-red-800">Mùng 16 (04/03)</h3>
+                            <p id="displayDateInfo" class="text-gray-600">Hiển thị các sự kiện trong ngày</p>
+                        </div>
+                        <div class="text-4xl opacity-50">📅</div>
+                    </div>
+
+                    <div id="eventsContainer" class="space-y-4">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+                <h3 class="text-2xl font-bold text-red-900 mb-4 border-l-4 border-gold pl-3">Tổng Quan Mùa Lễ Hội</h3>
+                <p class="text-gray-600 mb-6">Phân bổ các loại hình hoạt động trong suốt 12 ngày diễn ra Lễ hội Tết Chợ Lớn năm nay. Trọng tâm vẫn là bảo tồn nghệ thuật Triều Kịch và giao lưu văn hóa Ẩm thực.</p>
+                
+                <div class="chart-container">
+                    <canvas id="festivalChart"></canvas>
+                </div>
+                
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg text-sm text-gray-700">
+                    <p><strong>💡 Phân tích:</strong> Lễ hội kéo dài 12 ngày liên tục. Gần như mỗi đêm đều có biểu diễn Cổ kịch miễn phí và Khu ẩm thực truyền thống phục vụ người dân, tạo nên không gian trọn vẹn của "Ăn Tết - Xem Hát".</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 flex flex-col">
+                <h3 class="text-2xl font-bold text-red-900 mb-4 border-l-4 border-gold pl-3">Hệ Thống Địa Điểm</h3>
+                <p class="text-gray-600 mb-6">Các sự kiện diễn ra tại các cơ sở tín ngưỡng lịch sử, mang đậm kiến trúc nghệ thuật của người Hoa tại Sài Gòn - Chợ Lớn.</p>
+                
+                <div class="flex-grow space-y-4">
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-red-500 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="text-3xl">📍</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Hội Quán Nghĩa An (Chùa Ông)</h4>
+                                <p class="text-sm text-gray-500 mb-2">678 Nguyễn Trãi, Phường 11, Quận 5</p>
+                                <p class="text-sm text-gray-700 bg-red-50 inline-block px-2 py-1 rounded">Trung tâm chính của Lễ hội (Kịch & Ẩm thực)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-red-500 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="text-3xl">📍</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Đình Phong Phú</h4>
+                                <p class="text-sm text-gray-500 mb-2">46 Phong Phú, Phường 11, Quận 8</p>
+                                <p class="text-sm text-gray-700 bg-red-50 inline-block px-2 py-1 rounded">Nơi diễn ra lễ Vía Thành Hoàng</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-red-500 transition-colors">
+                        <div class="flex items-start gap-3">
+                            <div class="text-3xl">📍</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800">Hội Quán Ôn Lăng (Chùa Quan Âm)</h4>
+                                <p class="text-sm text-gray-500 mb-2">12 Lão Tử, Phường 11, Quận 5</p>
+                                <p class="text-sm text-gray-700 bg-red-50 inline-block px-2 py-1 rounded">Lễ Quan Âm Khai Khố</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="mb-2">Dữ liệu được tổng hợp từ "TỔNG HỢP CÁC HOẠT ĐỘNG NGÀY TẾT CHỢ LỚN 堤岸春節活動" năm 2026.</p>
+            <p>Trải nghiệm Web Tương Tác - Hỗ trợ Khám phá Thông tin.</p>
+        </div>
+    </footer>
+
+    <script>
+        const festivalData = [
+            { id: 1, date: "04/03/2026", day: "04", month: "03", lunar: "Mùng 16", time: "18:00", title: "Biểu diễn Triều Kịch: Hoa Mộc Lan", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Triều Châu Thống Nhất biểu diễn." },
+            { id: 2, date: "04/03/2026", day: "04", month: "03", lunar: "Mùng 16", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "Thưởng thức các món ngon truyền thống." },
+            { id: 3, date: "05/03/2026", day: "05", month: "03", lunar: "Mùng 17", time: "07:30", title: "Vía Thành Hoàng Đình Phong Phú", type: ["lễ nghi", "múa lân"], location: "Đình Phong Phú", desc: "Biểu diễn: LSR Hải Nam Liên Hữu & Nhơn Nghĩa Đường." },
+            { id: 4, date: "05/03/2026", day: "05", month: "03", lunar: "Mùng 17", time: "18:00", title: "Biểu diễn Triều Kịch: Nhất Môn Tam Tiến Sĩ", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Triều Châu Thống Nhất biểu diễn." },
+            { id: 5, date: "05/03/2026", day: "05", month: "03", lunar: "Mùng 17", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "Thưởng thức các món ngon truyền thống." },
+            { id: 6, date: "06/03/2026", day: "06", month: "03", lunar: "Mùng 18", time: "18:00", title: "Đấu thỉnh đèn Thánh Đăng", type: ["lễ nghi"], location: "Hội quán Nghĩa An", desc: "Nghi thức truyền thống. (Lễ hội ẩm thực nghỉ một ngày)." },
+            { id: 7, date: "07/03/2026", day: "07", month: "03", lunar: "Mùng 19", time: "18:00", title: "Triều Kịch: Lục Quốc Phong Tướng & Vương Chiêu Quân", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 8, date: "07/03/2026", day: "07", month: "03", lunar: "Mùng 19", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "Khu vực ẩm thực mở cửa lại." },
+            { id: 9, date: "08/03/2026", day: "08", month: "03", lunar: "Mùng 20", time: "18:00", title: "Triều Kịch: Ngũ Phúc Liên & Hoàng Đế Dữ Thôn Cô", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 10, date: "08/03/2026", day: "08", month: "03", lunar: "Mùng 20", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 11, date: "09/03/2026", day: "09", month: "03", lunar: "Mùng 21", time: "18:00", title: "Triều Kịch: Lục Quốc Phong Tướng & Hương Diệu Bá", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 12, date: "09/03/2026", day: "09", month: "03", lunar: "Mùng 21", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 13, date: "10/03/2026", day: "10", month: "03", lunar: "Mùng 22", time: "18:00", title: "Triều Kịch: Ngũ Phúc Liên & Hán Văn Hoàng Hậu", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 14, date: "10/03/2026", day: "10", month: "03", lunar: "Mùng 22", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 15, date: "11/03/2026", day: "11", month: "03", lunar: "Mùng 23", time: "18:00", title: "Triều Kịch: Lục Quốc Phong Tướng & Hồi Thư, Mẫu Tử Kiều", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 16, date: "11/03/2026", day: "11", month: "03", lunar: "Mùng 23", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 17, date: "12/03/2026", day: "12", month: "03", lunar: "Mùng 24", time: "18:00", title: "Triều Kịch: Ngũ Phúc Liên & Tứ Cáo Trạng", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 18, date: "12/03/2026", day: "12", month: "03", lunar: "Mùng 24", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 19, date: "13/03/2026", day: "13", month: "03", lunar: "Mùng 25", time: "18:00", title: "Triều Kịch: Ngũ Phúc Liên & Đại Cước Phu Nhân", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Đoàn ca kịch Quảng Đông Triều Châu Viện II." },
+            { id: 20, date: "13/03/2026", day: "13", month: "03", lunar: "Mùng 25", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 21, date: "14/03/2026", day: "14", month: "03", lunar: "Mùng 26", time: "08:00", title: "Quan Âm Khai Khố", type: ["lễ nghi"], location: "Hội quán Ôn Lăng", desc: "Lễ mượn khố Quan Âm cầu tài lộc đầu năm." },
+            { id: 22, date: "14/03/2026", day: "14", month: "03", lunar: "Mùng 26", time: "18:00", title: "Lân Sư Rồng Ca Múa Nhạc Mừng Xuân", type: ["múa lân", "kịch"], location: "Hội quán Nghĩa An", desc: "Các ca sĩ và đoàn LSR Tinh Anh Đường biểu diễn." },
+            { id: 23, date: "14/03/2026", day: "14", month: "03", lunar: "Mùng 26", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "" },
+            { id: 24, date: "15/03/2026", day: "15", month: "03", lunar: "Mùng 27", time: "18:00", title: "Ca khúc Vàng Kinh Điển Nghinh Tuấn Mã", type: ["kịch"], location: "Hội quán Nghĩa An", desc: "Nhóm nhạc Tú Linh, Quang Vinh & Đoàn LSR Hằng Anh Đường." },
+            { id: 25, date: "15/03/2026", day: "15", month: "03", lunar: "Mùng 27", time: "18:00", title: "Lễ hội Ẩm thực Triều Châu", type: ["ẩm thực"], location: "Hội quán Nghĩa An", desc: "Đêm cuối của Lễ hội ẩm thực." }
+        ];
+
+        const uniqueDates = [...new Set(festivalData.map(item => item.date))];
+        
+        let state = {
+            currentDate: uniqueDates[0],
+            currentCategory: 'all'
+        };
+
+        const timelineContainer = document.getElementById('timelineContainer');
+        const eventsContainer = document.getElementById('eventsContainer');
+        const displayDateTitle = document.getElementById('displayDateTitle');
+        const displayDateInfo = document.getElementById('displayDateInfo');
+        const categoryFilters = document.getElementById('categoryFilters');
+
+        function getTypeIconAndColor(typeArray) {
+            const typeInfo = {
+                'kịch': { icon: '🎭', bg: 'bg-purple-100', text: 'text-purple-800' },
+                'ẩm thực': { icon: '🍜', bg: 'bg-orange-100', text: 'text-orange-800' },
+                'lễ nghi': { icon: '⛩️', bg: 'bg-red-100', text: 'text-red-800' },
+                'múa lân': { icon: '🐉', bg: 'bg-green-100', text: 'text-green-800' }
+            };
+            const mainType = typeArray[0];
+            return typeInfo[mainType] || { icon: '✨', bg: 'bg-gray-100', text: 'text-gray-800' };
+        }
+
+        function initApp() {
+            renderTimeline();
+            renderEvents();
+            setupFilters();
+            initChart();
+            
+            const simulatedToday = "04/03/2026";
+            if(uniqueDates.includes(simulatedToday)) {
+                selectDate(simulatedToday);
+            }
+        }
+
+        function renderTimeline() {
+            timelineContainer.innerHTML = '';
+            uniqueDates.forEach(date => {
+                const dayData = festivalData.find(d => d.date === date);
+                const isSelected = date === state.currentDate;
+                
+                const btn = document.createElement('button');
+                btn.className = `timeline-btn flex-shrink-0 w-24 lg:w-full p-2 border border-gray-200 rounded-lg flex flex-col items-center justify-center transition-all ${isSelected ? 'active shadow-md' : 'hover:bg-gray-50'}`;
+                btn.onclick = () => selectDate(date);
+                
+                btn.innerHTML = `
+                    <span class="text-xs font-bold uppercase mb-1">${dayData.lunar}</span>
+                    <span class="text-xl font-light">${dayData.day}/${dayData.month}</span>
+                `;
+                timelineContainer.appendChild(btn);
+            });
+        }
+
+        function selectDate(date) {
+            state.currentDate = date;
+            renderTimeline();
+            renderEvents();
+            
+            timelineContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        function setupFilters() {
+            const btns = categoryFilters.querySelectorAll('button');
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    btns.forEach(b => b.classList.remove('active', 'border-gold', 'bg-yellow-50'));
+                    e.target.classList.add('active');
+                    state.currentCategory = e.target.getAttribute('data-filter');
+                    
+                    if(state.currentCategory !== 'all') {
+                        state.currentDate = 'all'; 
+                        renderTimeline(); 
+                    } else if (state.currentDate === 'all') {
+                        state.currentDate = uniqueDates[0];
+                        renderTimeline();
+                    }
+                    
+                    renderEvents();
+                });
+            });
+        }
+
+        function renderEvents() {
+            eventsContainer.innerHTML = '';
+            
+            let filteredEvents = festivalData;
+            
+            if (state.currentDate !== 'all') {
+                filteredEvents = filteredEvents.filter(e => e.date === state.currentDate);
+                const dayInfo = festivalData.find(d => d.date === state.currentDate);
+                displayDateTitle.textContent = `${dayInfo.lunar} (${state.currentDate.substring(0,5)})`;
+                displayDateInfo.textContent = "Hiển thị lịch trình trong ngày được chọn";
+            } else {
+                displayDateTitle.textContent = "Tất cả các ngày";
+                displayDateInfo.textContent = `Hiển thị sự kiện thuộc loại: ${state.currentCategory.toUpperCase()}`;
+            }
+
+            if (state.currentCategory !== 'all') {
+                filteredEvents = filteredEvents.filter(e => e.type.includes(state.currentCategory));
+            }
+
+            if (filteredEvents.length === 0) {
+                eventsContainer.innerHTML = `
+                    <div class="text-center py-10 text-gray-400 bg-white rounded-lg border border-dashed border-gray-300">
+                        <div class="text-4xl mb-2">📭</div>
+                        <p>Không có sự kiện nào phù hợp với bộ lọc hiện tại.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredEvents.forEach(event => {
+                const style = getTypeIconAndColor(event.type);
+                
+                const card = document.createElement('div');
+                card.className = 'event-card bg-white border border-gray-200 rounded-xl p-5 flex flex-col md:flex-row gap-4 items-start';
+                
+                let dateBadge = '';
+                if(state.currentDate === 'all') {
+                    dateBadge = `<div class="text-xs font-bold text-red-700 bg-red-50 px-2 py-1 rounded mb-2 inline-block border border-red-100">${event.lunar} - ${event.day}/${event.month}</div>`;
+                }
+
+                card.innerHTML = `
+                    <div class="w-full md:w-24 flex-shrink-0 flex flex-row md:flex-col items-center justify-between md:justify-start border-b md:border-b-0 md:border-r border-gray-100 pb-3 md:pb-0 md:pr-4">
+                        <div class="text-2xl font-bold text-gray-800">${event.time}</div>
+                        <div class="text-4xl mt-0 md:mt-2">${style.icon}</div>
+                    </div>
+                    <div class="flex-grow">
+                        ${dateBadge}
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">${event.title}</h4>
+                        <div class="flex flex-wrap gap-2 mb-2">
+                            ${event.type.map(t => {
+                                const s = getTypeIconAndColor([t]);
+                                return `<span class="text-xs px-2 py-1 rounded-full ${s.bg} ${s.text} font-medium uppercase tracking-wider">${t}</span>`;
+                            }).join('')}
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">${event.desc}</p>
+                        <div class="flex items-center text-sm font-medium text-gray-500">
+                            <span class="mr-1">📍</span> ${event.location}
+                        </div>
+                    </div>
+                `;
+                eventsContainer.appendChild(card);
+            });
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('festivalChart').getContext('2d');
+            
+            const stats = {
+                'Triều Kịch / Ca Múa': festivalData.filter(e => e.type.includes('kịch')).length,
+                'Lễ Hội Ẩm Thực': festivalData.filter(e => e.type.includes('ẩm thực')).length,
+                'Nghi Thức / Múa Lân': festivalData.filter(e => e.type.includes('lễ nghi') || e.type.includes('múa lân')).length
+            };
+
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(stats),
+                    datasets: [{
+                        data: Object.values(stats),
+                        backgroundColor: [
+                            '#8b5cf6', 
+                            '#f97316', 
+                            '#ef4444'  
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: { family: "'Roboto', sans-serif", size: 13 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` ${context.label}: ${context.raw} sự kiện`;
+                                }
+                            },
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            padding: 12,
+                            titleFont: { size: 14, family: "'Roboto', sans-serif" },
+                            bodyFont: { size: 14, family: "'Roboto', sans-serif" },
+                            displayColors: true,
+                            boxPadding: 4
+                        }
+                    },
+                    animation: { animateScale: true, animateRotate: true }
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
